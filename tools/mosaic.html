@@ -14,7 +14,7 @@ main{max-width:1120px}.months{display:grid;grid-template-columns:repeat(4,1fr);g
 .roadmap-view h3{margin:0 0 4px;font-size:17px;color:#153747}.roadmap-view p{margin:3px 0 12px;color:#52646d;font-size:13px}
 .roadmap-scroll{overflow-x:auto;border:1px solid #dce5e8;border-radius:4px}.roadmap-view table{width:100%;min-width:625px;table-layout:fixed;border-collapse:collapse}.roadmap-view col.road-month{width:19%}.roadmap-view col.road-week{width:11%}.roadmap-view col.road-session{width:35%}
 .roadmap-view thead th{padding:9px 10px;text-align:left;background:#153747;font-size:13px;color:white}.roadmap-view tbody th,.roadmap-view td{vertical-align:top;text-align:left;padding:9px 10px;font-size:13px;overflow-wrap:anywhere;line-height:1.4}.roadmap-view tbody th[scope=rowgroup]{background:#e4edef;color:#153747;font-weight:bold;border-right:1px solid #dce5e8}.roadmap-view tr.road-month-start>*{border-top:2px solid #bacbd1}.roadmap-view .road-week-label{color:#52646d;font-weight:normal}.roadmap-view .road-empty{color:#798b92}
-.mosaic-savebar.course-connection{max-width:none;margin:12px 0;padding:8px 12px}.mosaic-savebar .connect-bar{margin:0;align-items:center}.mosaic-savebar .save-msg:empty{display:none}.mosaic-comparison.course-connection{max-width:none;margin:12px 0}.mosaic-comparison summary{cursor:pointer;font-weight:600}.mosaic-comparison .comparison-scroll{overflow-x:auto}.mosaic-comparison .comparison-scroll table{min-width:540px}.mosaic-comparison .comparison-scroll th{color:#163645;background:#dce9e8}
+.mosaic-savebar.course-connection{max-width:none;margin:12px 0;padding:8px 12px}.mosaic-savebar .connect-bar{margin:0;align-items:center}.mosaic-savebar .save-msg:empty{display:none}
 @media(max-width:600px){.roadmap-view{padding:9px}.roadmap-view table{min-width:600px}.roadmap-view tbody th,.roadmap-view td{font-size:12px;padding:7px}}
 </style><link data-course-added rel="stylesheet" href="connector.css"><script data-course-added src="../course-data.js"></script><script data-course-added src="../course-core.js"></script></head><body><main><header class="hero"><h1>GATEWAY LIVE</h1><h2>Teaching Mosaic — Weekly planning</h2></header>
 <div class="terms" role="tablist" aria-label="Academic terms"><button role="tab" id="term0">Term 1</button><button role="tab" id="term1">Term 2</button><button role="tab" id="term2">Term 3</button></div>
@@ -73,4 +73,18 @@ $('save').onclick=()=>{const copy=document.documentElement.cloneNode(true);copy.
 let printMode='month';function makePrint(tn,m){const t=state.terms[tn],section=el('section','print-month'),header=el('header','hero');header.append(el('h1','','GATEWAY LIVE'),el('h2','','Teaching Mosaic — Term '+(tn+1)+' · '+(m===3?'Overview':labelFor(t,m))));section.append(header,el('div','print-meta',[state.level,t.period,m===3?'Numbers = planned sessions':'Ticks = planned'].filter(Boolean).join(' · ')));const wrap=el('div','wrap');wrap.append(makeTable(t,m,true));section.append(wrap);return section}
 function preparePrint(){const root=$('print-root');root.replaceChildren();if(printMode==='all'){for(let t=0;t<3;t++)for(let m=0;m<3;m++)root.append(makePrint(t,m))}else if(printMode==='term'){for(let m=0;m<3;m++)root.append(makePrint(state.active,m))}else root.append(makePrint(state.active,state.month))}
 function requestPrint(mode){printMode=mode;preparePrint();window.print()}$('pdf-month').onclick=()=>requestPrint('month');$('pdf').onclick=()=>requestPrint('term');$('pdf-all').onclick=()=>requestPrint('all');window.addEventListener('beforeprint',preparePrint);window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});render();
-</script><script data-course-added src="mosaic-connect.js"></script></body></html>
+</script><script data-course-added>
+/* Course connection for the Teaching Mosaic. Planning data stays in the existing browser working copy. */
+(async()=>{
+ if(!window.GC?.data)return;
+ await GC.ready;
+ const C=GC,E=C.el,B=C.button;
+ if(C.work.mosaic){Object.assign(state,C.clone(C.work.mosaic));$('level').value=state.level;render()}
+ else{state.level=C.work.config.band;state.active=Math.floor(((C.work.config.initialCycle||1)-1)/3);state.month=((C.work.config.initialCycle||1)-1)%3;$('level').value=state.level;render()}
+ const savebar=E('section',null,'course-connection mosaic-savebar');savebar.dataset.courseAdded='';
+ const bar=E('div',null,'connect-bar'),msg=E('p','','small save-msg');msg.setAttribute('role','status');
+ bar.append(B('Save roadmap to course',async()=>{await C.mutate(x=>x.mosaic=C.clone(state));dirty=false;msg.textContent='Roadmap saved to the working course.';$('status').textContent='Roadmap saved to the working course.'},'primary'),C.link('Teacher Workspace','../workspace.html'));
+ savebar.append(bar,msg);$('roadmap-view').after(savebar);
+
+})();
+</script></body></html>
