@@ -1,6 +1,6 @@
 window.GATEWAY_COURSE = {
   "schema": 1,
-  "revision": "abcf1bce-8812-4dc6-b390-4d8c7714a847",
+  "revision": "8a29936e-59da-409a-a55d-0c9a28029e3e",
   "config": {
     "key": "glohima-1b2-2026-2027",
     "year": "2026–2027",
@@ -44,7 +44,19 @@ window.GATEWAY_COURSE = {
           "curiosity": [],
           "floor": [],
           "watch": [],
-          "run": [],
+          "run": [
+            {
+              "type": "link",
+              "title": "Learning Path 08 — Reading & Listening",
+              "text": "",
+              "url": "https://gloriaeoi123-collab.github.io/gateway-on-demand/course-lessons/B2/b2-learning-path-08.html",
+              "data": "",
+              "name": "",
+              "inventory": "",
+              "slot": 3,
+              "activityRef": "activity:1pc6u8j"
+            }
+          ],
           "closing": [],
           "goals": [],
           "grammar": [],
@@ -68,7 +80,47 @@ window.GATEWAY_COURSE = {
       }
     }
   ],
-  "sessions": [],
+  "sessions": [
+    {
+      "id": "e41ecde7-e790-4adc-86c5-22e81009dc08",
+      "group": "117",
+      "cycle": 4,
+      "status": "draft",
+      "taught": false,
+      "taughtKeys": [],
+      "lesson": {
+        "version": 1,
+        "mode": "edit",
+        "number": "M04-W02-S02",
+        "date": "2027-01-07",
+        "level": "1B2 · Group 117",
+        "title": "Learning Path 08 — Reading & Listening",
+        "sections": {
+          "spark": [],
+          "lab": [],
+          "flashcard": [],
+          "wheel": [],
+          "runthrough": [
+            {
+              "title": "Learning Path 08 — Reading & Listening",
+              "notes": "",
+              "teacher": "",
+              "category": "run",
+              "inventory": "Learning Path 08 — Reading & Listening",
+              "activityRef": "activity:1pc6u8j",
+              "homework": false,
+              "url": "https://gloriaeoi123-collab.github.io/gateway-on-demand/course-lessons/B2/b2-learning-path-08.html",
+              "label": "Learning Path 08 — Reading & Listening",
+              "images": [],
+              "attachments": [],
+              "slides": ""
+            }
+          ],
+          "closing": []
+        }
+      }
+    }
+  ],
   "mosaic": {
     "level": "B2",
     "active": 1,
